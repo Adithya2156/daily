@@ -1,0 +1,13 @@
+<!-- Small confirmation dialog, reused before any delete action -->
+<div class="confirm-scrim" id="confirmScrim">
+  <section class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Delete this?</h3>
+    <p id="confirmBody">This can't be undone.</p>
+    <form method="POST" id="confirmForm">
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </div>
+    </form>
+  </section>
+</div>

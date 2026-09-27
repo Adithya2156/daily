@@ -1,0 +1,36 @@
+<li class="reminder-item {{ 'is-complete' if r.completed }}" data-id="{{ r.id }}">
+  <form method="POST" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}" class="reminder-checkbox-form">
+    <button type="submit" class="reminder-checkbox" aria-label="{{ 'Mark incomplete' if r.completed else 'Mark complete' }}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+
+  <div class="reminder-body">
+    <div class="reminder-title-row">
+      <span class="reminder-title">{{ r.title }}</span>
+      {% if r.important %}<span class="important-dot" title="Important"></span>{% endif %}
+    </div>
+    {% if r.description %}<p class="reminder-desc">{{ r.description }}</p>{% endif %}
+    <p class="reminder-date-line">{{ r.reminder_date }}{% if r.reminder_time %} · {{ r.reminder_time }}{% endif %}</p>
+  </div>
+
+  <button class="icon-btn reminder-edit"
+          type="button"
+          data-id="{{ r.id }}"
+          data-title="{{ r.title }}"
+          data-description="{{ r.description or '' }}"
+          data-date="{{ r.reminder_date }}"
+          data-time="{{ r.reminder_time or '' }}"
+          data-important="{{ r.important }}"
+          aria-label="Edit reminder">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 20l.9-3.9L16.6 4.4a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L7.9 19.1 4 20Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </button>
+
+  <button class="icon-btn reminder-delete"
+          data-confirm-title="Delete reminder?"
+          data-confirm-body="“{{ r.title }}” will be removed for good."
+          data-confirm-action="{{ url_for('delete_reminder', reminder_id=r.id) }}"
+          aria-label="Delete reminder">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9.5 7V5.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M8 7v11.2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</li>

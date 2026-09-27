@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Daily — Reminders{% endblock %}
+
+{% block content %}
+
+  <section class="page-header">
+    <h1>Reminders</h1>
+    <button class="btn btn-primary" id="newReminderBtn" type="button">New reminder</button>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading-row">
+      <h2>Upcoming</h2>
+    </div>
+
+    {% if upcoming %}
+      <ul class="reminder-list">
+        {% for r in upcoming %}
+          {% include "_reminder_item.html" %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state">
+        <p>Nothing upcoming — you're all caught up.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if completed %}
+    <section class="section-block">
+      <div class="section-heading-row">
+        <h2>Completed</h2>
+      </div>
+      <ul class="reminder-list">
+        {% for r in completed %}
+          {% include "_reminder_item.html" %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+{% endblock %}

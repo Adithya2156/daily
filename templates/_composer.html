@@ -1,0 +1,91 @@
+<!--
+  One shared composer panel, reused for: new note, edit note, new reminder,
+  edit reminder. JS swaps the form action/fields depending on what was opened;
+  this keeps four separate modals from having to be built and styled.
+-->
+<div class="composer-scrim" id="composerScrim">
+  <section class="composer" id="composer" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <header class="composer-header">
+      <h2 id="composerTitle">New note</h2>
+      <button class="icon-btn" id="composerClose" type="button" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <!-- Note form -->
+    <form id="noteForm" method="POST" class="composer-form">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input type="text" name="title" id="noteTitle" placeholder="Give it a short title" required maxlength="120">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Note</span>
+        <textarea name="content" id="noteContent" rows="6" placeholder="What's on your mind?" required></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Reminder date <span class="field-optional">(optional)</span></span>
+          <input type="date" name="reminder_date" id="noteReminderDate">
+        </label>
+        <label class="field">
+          <span class="field-label">Time</span>
+          <input type="time" name="reminder_time" id="noteReminderTime">
+        </label>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" name="important" id="noteImportant" value="1">
+        <span class="toggle-pill" aria-hidden="true"><span class="toggle-pill-thumb"></span></span>
+        <span>Mark as important</span>
+      </label>
+
+      <div class="composer-actions">
+        <button type="button" class="btn btn-danger composer-delete" id="noteDeleteBtn" style="display:none;">Delete</button>
+        <div class="composer-actions-right">
+          <button type="button" class="btn btn-ghost" id="noteCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save note</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Reminder form -->
+    <form id="reminderForm" method="POST" class="composer-form" style="display:none;">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input type="text" name="title" id="reminderTitle" placeholder="Remind me to…" required maxlength="120">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Description <span class="field-optional">(optional)</span></span>
+        <textarea name="description" id="reminderDescription" rows="3" placeholder="Any extra detail"></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Date</span>
+          <input type="date" name="reminder_date" id="reminderDate" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Time <span class="field-optional">(optional)</span></span>
+          <input type="time" name="reminder_time" id="reminderTime">
+        </label>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" name="important" id="reminderImportant" value="1">
+        <span class="toggle-pill" aria-hidden="true"><span class="toggle-pill-thumb"></span></span>
+        <span>Mark as important</span>
+      </label>
+
+      <div class="composer-actions">
+        <button type="button" class="btn btn-danger composer-delete" id="reminderDeleteBtn" style="display:none;">Delete</button>
+        <div class="composer-actions-right">
+          <button type="button" class="btn btn-ghost" id="reminderCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save reminder</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</div>

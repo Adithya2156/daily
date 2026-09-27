@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Daily — Notes{% endblock %}
+
+{% block content %}
+
+  <section class="page-header">
+    <h1>Notes</h1>
+    <button class="btn btn-primary" id="newNoteBtn" type="button">New note</button>
+  </section>
+
+  {% if notes %}
+    <div class="notes-grid">
+      {% for n in notes %}
+        {% include "_note_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state empty-state-large">
+      <p>No notes yet.</p>
+      <p class="empty-state-sub">Everything you jot down will show up here.</p>
+      <button class="btn btn-primary" id="emptyNoteTriggerPage" type="button">Write your first note</button>
+    </div>
+  {% endif %}
+
+{% endblock %}

@@ -1,0 +1,40 @@
+<article class="note-card {{ 'is-important' if n.important }}" data-id="{{ n.id }}">
+  <div class="note-card-top">
+    <h3 class="note-title">{{ n.title }}</h3>
+    {% if n.important %}<span class="important-dot" title="Important"></span>{% endif %}
+  </div>
+
+  <p class="note-preview">{{ n.content[:120] }}{% if n.content|length > 120 %}…{% endif %}</p>
+
+  <div class="note-card-footer">
+    <span class="note-date">{{ n.created_at[:10] }}</span>
+    {% if n.reminder_date %}
+      <span class="note-reminder-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.3v4l2.4 1.5M9.5 3.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        {{ n.reminder_date }}{% if n.reminder_time %} · {{ n.reminder_time }}{% endif %}
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="note-card-actions">
+    <button class="icon-btn note-edit"
+            type="button"
+            data-id="{{ n.id }}"
+            data-title="{{ n.title }}"
+            data-content="{{ n.content }}"
+            data-important="{{ n.important }}"
+            data-reminder-date="{{ n.reminder_date or '' }}"
+            data-reminder-time="{{ n.reminder_time or '' }}"
+            aria-label="Edit note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 20l.9-3.9L16.6 4.4a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L7.9 19.1 4 20Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn note-delete"
+            type="button"
+            data-confirm-title="Delete note?"
+            data-confirm-body="“{{ n.title }}” will be removed for good."
+            data-confirm-action="{{ url_for('delete_note', note_id=n.id) }}"
+            aria-label="Delete note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9.5 7V5.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M8 7v11.2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</article>

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Daily — Today{% endblock %}
+
+{% block content %}
+
+  <section class="hero">
+    <h1>{{ greeting }}</h1>
+    <p class="hero-date">{{ today_display }}</p>
+    <p class="hero-line">Keep your day clear and focused.</p>
+  </section>
+
+  <section class="overview" aria-label="Today's overview">
+    <div class="stat-card">
+      <span class="stat-value">{{ notes_today }}</span>
+      <span class="stat-label">Notes today</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ pending_reminders }}</span>
+      <span class="stat-label">Pending reminders</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ completed_today }}</span>
+      <span class="stat-label">Completed today</span>
+    </div>
+  </section>
+
+  <section class="quick-note">
+    <button class="quick-note-trigger" id="quickNoteTrigger" type="button">
+      <span class="quick-note-placeholder">What's on your mind?</span>
+      <span class="quick-note-plus" aria-hidden="true">+</span>
+    </button>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading-row">
+      <h2>Today's reminders</h2>
+      <a class="text-link" href="{{ url_for('reminders') }}">View all</a>
+    </div>
+
+    {% if todays_reminders %}
+      <ul class="reminder-list">
+        {% for r in todays_reminders %}
+          <li class="reminder-item {{ 'is-complete' if r.completed }}" data-id="{{ r.id }}">
+            <form method="POST" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}" class="reminder-checkbox-form">
+              <button type="submit" class="reminder-checkbox" aria-label="{{ 'Mark incomplete' if r.completed else 'Mark complete' }}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+
+            <div class="reminder-body">
+              <div class="reminder-title-row">
+                <span class="reminder-title">{{ r.title }}</span>
+                {% if r.important %}<span class="important-dot" title="Important"></span>{% endif %}
+              </div>
+              {% if r.description %}<p class="reminder-desc">{{ r.description }}</p>{% endif %}
+            </div>
+
+            {% if r.reminder_time %}<span class="reminder-time">{{ r.reminder_time }}</span>{% endif %}
+
+            <button class="icon-btn reminder-delete"
+                    data-confirm-title="Delete reminder?"
+                    data-confirm-body="“{{ r.title }}” will be removed for good."
+                    data-confirm-action="{{ url_for('delete_reminder', reminder_id=r.id) }}"
+                    aria-label="Delete reminder">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9.5 7V5.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M8 7v11.2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state">
+        <p>Nothing on the calendar for today.</p>
+        <button class="btn btn-ghost" id="emptyReminderTrigger" type="button">Add a reminder</button>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading-row">
+      <h2>Recent notes</h2>
+      <a class="text-link" href="{{ url_for('notes') }}">View all</a>
+    </div>
+
+    {% if recent_notes %}
+      <div class="notes-grid">
+        {% for n in recent_notes %}
+          {% include "_note_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No notes yet — jot down your first one.</p>
+        <button class="btn btn-ghost" id="emptyNoteTrigger" type="button">Write a note</button>
+      </div>
+    {% endif %}
+  </section>
+
+{% endblock %}
