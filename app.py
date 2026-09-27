@@ -12,6 +12,7 @@ Flask concept notes are sprinkled through as comments — look for "FLASK NOTE".
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from functools import wraps
 import sqlite3
+import os
 from datetime import datetime, date
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -19,11 +20,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 # templates/ and static/ folders that sit next to it.
 app = Flask(__name__)
 
-# Needed so `flash()` (one-off messages like "Note deleted") works. In a real
-# production app this secret would come from an environment variable.
-app.secret_key = "dev-secret-key-change-this-in-production"
+# In production, set the SECRET_KEY environment variable on Render.
+# Locally it falls back to the dev key.
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-this-in-production")
 
-DATABASE = "database.db"
+DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db")
 
 
 # ---------------------------------------------------------------------------
@@ -469,8 +470,10 @@ def toggle_reminder(reminder_id):
 # ENTRY POINT
 # ---------------------------------------------------------------------------
 
+# Always create tables on startup — works for both `python app.py` and gunicorn.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     # debug=True gives auto-reload and helpful error pages during development.
     # Turn this off before deploying anywhere public.
     app.run(debug=True)
